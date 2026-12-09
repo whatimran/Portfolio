@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-display: "Archivo", "Inter", ui-sans-system, sans-serif;
+  --color-ink: #363636;
+  --color-paper: #f9f9f9;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #f9f9f9; color: #363636; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: #363636; color: #fff; }
+
+/* Scroll reveals */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+.reveal-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.reveal-line > span { display: block; transform: translateY(110%); transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.loaded .reveal-line > span { transform: translateY(0); }
+.loaded .reveal-line:nth-child(2) > span { transition-delay: .08s; }
+.loaded .reveal-line:nth-child(3) > span { transition-delay: .16s; }
+
+/* Preloader: thin line fills, then the overlay lifts */
+@keyframes loadbar { from { width: 0%; } to { width: 100%; } }
+.preloader-bar { animation: loadbar 1.6s cubic-bezier(.65,0,.35,1) forwards; }
+
+/* Black block reveal over a heading (Works heading) */
+.block-reveal { position: relative; display: inline-block; }
+.block-reveal::after {
+  content: ""; position: absolute; inset: -0.08em -0.15em; background: #363636;
+  transform-origin: right; transition: transform .9s cubic-bezier(.65,0,.35,1) .25s;
+}
+.block-reveal.in::after { transform: scaleX(0); }
+
+/* Outlined word-cloud type */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.55);
+}
+.outline-text-solid { color: #fff; }
+
+/* Diagonal hatch, as in the reference footer graphic */
+.hatch {
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 1px, transparent 1px 7px);
+}
+.hatch-dark {
+  background-image: repeating-linear-gradient(45deg, rgba(54,54,54,.28) 0 1px, transparent 1px 7px);
+}
+
+/* Works row: giant pale numeral behind the title */
+.work-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #ececec;
+  line-height: .8;
+  transition: color .35s ease;
+}
+.work-row:hover .work-num, .work-row:focus-within .work-num { color: #dcdcdc; }
+
+/* Floating preview: appears on hover/focus, kept inside the row so it
+   never clips off the right edge (a defect in the live reference). */
+.work-preview {
+  opacity: 0; transform: translateY(calc(-50% + 10px)) rotate(2deg) scale(.96);
+  transition: opacity .4s ease, transform .45s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.work-row:hover .work-preview, .work-row:focus-within .work-preview { opacity: 1; transform: translateY(-50%) rotate(2deg) scale(1); }
+.work-row .work-title { color: #737373; transition: color .3s ease, transform .3s ease; }
+.work-row:hover .work-title, .work-row:focus-within .work-title { color: #363636; transform: translateX(6px); }
+
+/* Hero portrait: gentle float; scroll parallax is applied inline */
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal, .block-reveal::after { opacity: 1; transform: none; }
+  .reveal-line > span { transform: none; }
+  .skill-bar { width: var(--w); }
+}
